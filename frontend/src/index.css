@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ───────────────────────────────────────────── */
+@layer base {
+  :root {
+    --bg: 248 250 252;
+    --bg-accent: 241 245 249;
+    --surface: 255 255 255;
+    --surface-card: 248 250 252;
+    --surface-border: 226 232 240;
+    --surface-hover: 241 245 249;
+    --text: 15 23 42;
+    --text-muted: 71 85 105;
+    --text-subtle: 100 116 139;
+  }
+
+  .dark {
+    --bg: 15 23 42;
+    --bg-accent: 30 41 59;
+    --surface: 15 23 42;
+    --surface-card: 30 41 59;
+    --surface-border: 51 65 85;
+    --surface-hover: 41 53 72;
+    --text: 241 245 249;
+    --text-muted: 148 163 184;
+    --text-subtle: 100 116 139;
+  }
+
+  * { @apply border-surface-border; }
+  body {
+    @apply font-sans antialiased;
+    color: rgb(var(--text));
+    background-color: rgb(var(--bg));
+    background-image: radial-gradient(ellipse at 20% 50%, rgba(37,99,235,0.08) 0%, transparent 60%),
+                      radial-gradient(ellipse at 80% 20%, rgba(99,102,241,0.08) 0%, transparent 60%);
+  }
+  ::-webkit-scrollbar { @apply w-1.5 h-1.5; }
+  ::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--surface-border)); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-500; }
+
+  html:not(.dark) .bg-surface {
+    background-color: rgb(var(--bg)) !important;
+  }
+  html:not(.dark) .bg-surface-card,
+  html:not(.dark) .bg-slate-950,
+  html:not(.dark) .bg-slate-900,
+  html:not(.dark) .bg-slate-800 {
+    background-color: rgb(var(--surface-card)) !important;
+  }
+  html:not(.dark) .bg-surface-hover,
+  html:not(.dark) .hover\:bg-surface-hover:hover {
+    background-color: rgb(var(--surface-hover)) !important;
+  }
+  html:not(.dark) .border-surface-border {
+    border-color: rgb(var(--surface-border)) !important;
+  }
+  html:not(.dark) .text-white,
+  html:not(.dark) .text-slate-50,
+  html:not(.dark) .text-slate-100 {
+    color: rgb(var(--text)) !important;
+  }
+  html:not(.dark) .text-slate-200,
+  html:not(.dark) .text-slate-300 {
+    color: rgb(var(--text-muted)) !important;
+  }
+  html:not(.dark) .text-slate-400,
+  html:not(.dark) .text-slate-500 {
+    color: rgb(var(--text-subtle)) !important;
+  }
+  html:not(.dark) .hover\:text-slate-100:hover,
+  html:not(.dark) .hover\:text-slate-200:hover,
+  html:not(.dark) .hover\:text-white:hover {
+    color: rgb(var(--text)) !important;
+  }
+}
+
+/* ── Components ─────────────────────────────────────── */
+@layer components {
+  /* Cards */
+  .card {
+    background-color: rgb(var(--surface-card));
+    border-color: rgb(var(--surface-border));
+    @apply rounded-2xl shadow-card;
+  }
+  .app-navbar {
+    background-color: rgb(var(--surface-card) / 0.95);
+    border-bottom: 1px solid rgb(var(--surface-border));
+    backdrop-filter: blur(12px);
+  }
+  .card-hover {
+    @apply card transition-all duration-300 hover:border-brand-500/40 hover:shadow-glow hover:-translate-y-0.5;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2
+           focus:ring-offset-surface disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 hover:bg-brand-500 text-white focus:ring-brand-500
+           shadow-lg shadow-brand-900/30 active:scale-95;
+  }
+  .btn-secondary {
+    @apply btn text-slate-700 dark:text-slate-200
+           border border-surface-border active:scale-95;
+    background-color: rgb(var(--surface-card));
+  }
+  .btn-danger {
+    @apply btn bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white
+           border border-red-500/30 hover:border-red-500 active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 active:scale-95;
+    background-color: transparent;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-2.5 border rounded-xl text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500
+           transition-all duration-200;
+    background-color: rgb(var(--surface-card));
+    border-color: rgb(var(--surface-border));
+    color: rgb(var(--text));
+  }
+  .input-label {
+    @apply block text-xs font-medium mb-1.5 uppercase tracking-wider;
+    color: rgb(var(--text-subtle));
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-green   { @apply badge bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/20; }
+  .badge-yellow  { @apply badge bg-yellow-500/15 text-yellow-400 ring-1 ring-yellow-500/20; }
+  .badge-orange  { @apply badge bg-orange-500/15 text-orange-400 ring-1 ring-orange-500/20; }
+  .badge-red     { @apply badge bg-red-500/15 text-red-400 ring-1 ring-red-500/20; }
+  .badge-blue    { @apply badge bg-blue-500/15 text-blue-400 ring-1 ring-blue-500/20; }
+  .badge-purple  { @apply badge bg-purple-500/15 text-purple-400 ring-1 ring-purple-500/20; }
+  .badge-gray    { @apply badge bg-slate-500/15 text-slate-400 ring-1 ring-slate-500/20; }
+
+  /* Table */
+  .table-wrapper { @apply card overflow-hidden; }
+  .table { @apply w-full text-sm; }
+  .table thead tr { border-bottom: 1px solid rgb(var(--surface-border)); }
+  .table th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider; color: rgb(var(--text-subtle)); }
+  .table tbody tr {
+    border-bottom: 1px solid rgb(var(--surface-border) / 0.5);
+    transition: background-color 0.2s ease;
+  }
+  .table tbody tr:hover { background-color: rgb(var(--surface-hover)); }
+  .table td { @apply px-4 py-3; color: rgb(var(--text)); }
+
+  /* Stat card */
+  .stat-card {
+    @apply card-hover p-5 flex items-start gap-4;
+  }
+  .stat-icon {
+    @apply flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-2xl;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4
+           bg-black/60 backdrop-blur-sm animate-fade-in;
+  }
+  .modal-box {
+    @apply card w-full max-w-lg p-6 animate-slide-up max-h-[90vh] overflow-y-auto;
+  }
+
+  /* Sidebar nav link */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           transition-all duration-200 cursor-pointer;
+    color: rgb(var(--text-subtle));
+  }
+  .nav-link:hover {
+    color: rgb(var(--text));
+    background-color: rgb(var(--surface-hover));
+  }
+  .nav-link.active {
+    @apply bg-brand-600/20 text-brand-400 border border-brand-500/20;
+  }
+
+  /* Risk indicator */
+  .risk-low      { @apply text-emerald-400; }
+  .risk-medium   { @apply text-yellow-400; }
+  .risk-high     { @apply text-orange-400; }
+  .risk-critical { @apply text-red-400; }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    background-color: rgb(var(--surface-border));
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply flex items-center gap-1.5 text-sm font-medium rounded-lg
+           bg-red-500/10 text-red-400 border border-red-500/20
+           hover:bg-red-500/20 hover:text-red-300 transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Glow divider */
+  .glow-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-brand-500/50 to-transparent;
+  }
+}
+
+/* ── Utilities ──────────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-400 to-indigo-400 bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .animate-delay-100 { animation-delay: 0.1s; }
+  .animate-delay-200 { animation-delay: 0.2s; }
+  .animate-delay-300 { animation-delay: 0.3s; }
+}
+
+/* ── Leaflet dark theme overrides ───────────────────── */
+.leaflet-container {
+  background: #0f172a;
+  font-family: inherit;
+}
+.leaflet-popup-content-wrapper {
+  background: #1e293b;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.leaflet-popup-tip {
+  background: #1e293b;
+}
+.leaflet-popup-close-button {
+  color: #64748b !important;
+}
+.leaflet-control-zoom a {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #334155 !important;
+  color: #f1f5f9 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(15,23,42,0.8) !important;
+  color: #475569 !important;
+}
+.leaflet-control-attribution a {
+  color: #64748b !important;
+}
